@@ -1,6 +1,6 @@
 {application, swirl, [
   {description, "High Performance Erlang Stream Processor"},
-  {vsn, "0.2.9"},
+  {vsn, "0.2.10"},
   {registered, [
     swirl_ets_manager,
     swirl_sup,

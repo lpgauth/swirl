@@ -19,6 +19,7 @@
 ]).
 
 -define(TABLE_OPTS, [public, named_table, {write_concurrency, true}]).
+-define(RETRY_AFTER, 5000).
 -define(SERVER, ?MODULE).
 
 -record(state, {}).
@@ -26,11 +27,14 @@
 %% public
 -spec get_module(node(), module(), module_vsn()) -> ok.
 get_module(Node, Module, ModuleVsn) ->
-    KeyVal = {{Module, ModuleVsn}, true},
-    case ets:insert_new(?TABLE_NAME_CODE_SERVER, KeyVal) of
-        true ->
-            message(Node, {get_module, Module, ModuleVsn, node()});
-        false -> ok
+    Key = {Module, ModuleVsn},
+    Tstamp = swirl_utils:unix_tstamp_ms(),
+    case ets:lookup(?TABLE_NAME_CODE_SERVER, Key) of
+        [{Key, Last}] when Tstamp - Last < ?RETRY_AFTER ->
+            ok;
+        _ ->
+            ets:insert(?TABLE_NAME_CODE_SERVER, {Key, Tstamp}),
+            message(Node, {get_module, Module, ModuleVsn, node()})
     end.
 
 -spec start_link() -> {ok, pid()}.
