@@ -13,7 +13,8 @@ swirl_code_server_test_() ->
         fun (State) -> cleanup(State) end,
         fun ({_Dir, _Peer, Node}) ->
             [{"stale module", {timeout, 30, fun () -> test_stale(Node) end}},
-             {"missing module", {timeout, 30, fun () -> test_missing(Node) end}}]
+             {"missing module", {timeout, 30, fun () -> test_missing(Node) end}},
+             {"swapped module", {timeout, 30, fun () -> test_swapped(Node) end}}]
         end}.
 
 %% tests
@@ -29,6 +30,19 @@ test_stale(Node) ->
     {module, _} = erpc:call(Node, code, load_binary, [?FLOW_MOD, "old", Old]),
     ?assertNotEqual(swirl_code_server:version(?FLOW_MOD), version(Node)),
     ?assertEqual([{{new}, {1}}], run_flow(Node)),
+    ?assertEqual(swirl_code_server:version(?FLOW_MOD), version(Node)).
+
+test_swapped(Node) ->
+    {ok, ?FLOW_MOD, Old} = compile_flow(old),
+    ets_clear(Node),
+    flush(),
+    {ok, Flow} = start_flow(Node),
+    ?assertEqual([{{new}, {1}}], emit_until_rows(Node, 150)),
+    {module, _} = erpc:call(Node, code, load_binary, [?FLOW_MOD, "old", Old]),
+    ets_clear(Node),
+    Keys = lists:append([emit_keys(Node) || _ <- lists:seq(1, 100)]),
+    swirl_flow:stop(Flow),
+    ?assertEqual([{new}], lists:usort(Keys)),
     ?assertEqual(swirl_code_server:version(?FLOW_MOD), version(Node)).
 
 %% utils
@@ -56,6 +70,14 @@ compile_flow(Tag) ->
     end || Line <- Lines],
     compile:forms(Forms).
 
+emit_keys(Node) ->
+    erpc:call(Node, swirl_stream, emit, [versioned, [{type, start}]]),
+    receive
+        {rows, Rows} -> [Key || {Key, _Counters} <- Rows]
+    after 10 ->
+        []
+    end.
+
 emit_until_rows(_Node, 0) ->
     timeout;
 emit_until_rows(Node, N) ->
@@ -74,13 +96,7 @@ flush() ->
 
 run_flow(Node) ->
     flush(),
-    {ok, Flow} = swirl_flow:start(?FLOW_MOD, [
-        {heartbeat, 500},
-        {mapper_window, 100},
-        {reducer_window, 100},
-        {output_opts, self()},
-        {stream_names, [versioned]}
-    ], [Node], node()),
+    {ok, Flow} = start_flow(Node),
     Rows = emit_until_rows(Node, 150),
     swirl_flow:stop(Flow),
     Rows.
@@ -104,6 +120,15 @@ setup() ->
     swirl:start(),
     {ok, _} = erpc:call(Node, application, ensure_all_started, [swirl]),
     {Dir, Peer, Node}.
+
+start_flow(Node) ->
+    swirl_flow:start(?FLOW_MOD, [
+        {heartbeat, 500},
+        {mapper_window, 100},
+        {reducer_window, 100},
+        {output_opts, self()},
+        {stream_names, [versioned]}
+    ], [Node], node()).
 
 version(Node) ->
     erpc:call(Node, swirl_code_server, version, [?FLOW_MOD]).

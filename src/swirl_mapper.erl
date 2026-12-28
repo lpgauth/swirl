@@ -117,10 +117,14 @@ handle_info(flush, #state {
     Tstamp2 = swirl_utils:unix_tstamp_ms(),
     WindowTimer = swirl_utils:new_timer(Window, flush, Sync),
     NewTableId = ets:new(?TABLE_NAME, ?TABLE_OPTS),
-    register_stream(Flow, NewTableId),
 
-    Period = #period {start_at = Tstamp, end_at = Tstamp2},
-    spawn(fun() -> flush_window(Flow, Period, TableId) end),
+    case refresh_stream(Flow, NewTableId) of
+        true ->
+            Period = #period {start_at = Tstamp, end_at = Tstamp2},
+            spawn(fun() -> flush_window(Flow, Period, TableId) end);
+        false ->
+            swirl_utils:safe_ets_delete(TableId)
+    end,
 
     {noreply, State#state {
         table_id = NewTableId,
@@ -200,8 +204,9 @@ flush_window(#flow {
 key(#flow {id = Id}) -> Id.
 
 %% The rows of another version of the module can have a shape that the reducer
-%% node's version doesn't match, so the flow gets no events until it's loaded.
-register_stream(#flow {
+%% node's version doesn't match, so the flow gets no events until it's loaded,
+%% and the caller drops a window that ends on another version.
+refresh_stream(#flow {
         module = Module,
         module_vsn = ModuleVsn,
         start_node = StartNode
@@ -209,10 +214,12 @@ register_stream(#flow {
 
     case swirl_code_server:version(Module) of
         {ok, ModuleVsn} ->
-            swirl_stream:register(Flow, TableId);
+            swirl_stream:register(Flow, TableId),
+            true;
         _ ->
             swirl_stream:unregister(Flow),
-            swirl_code_server:get_module(StartNode, Module, ModuleVsn)
+            swirl_code_server:get_module(StartNode, Module, ModuleVsn),
+            false
     end.
 
 start_link(Flow) ->
