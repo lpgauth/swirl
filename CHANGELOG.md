@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.10
+
+### Fixed
+
+- Mapper nodes kept the first version of a flow module they loaded, until
+  they restarted. A mapper now compares its version with the flow's at each
+  window, and fetches the module from the start node when they differ. The
+  flow gets no events from that node until the right version is loaded, and a
+  window that ends on another version is dropped.
+- A module request that got no answer is sent again after 5 seconds.
+
 ## 0.2.9
 
 ### Added
