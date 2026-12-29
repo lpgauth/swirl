@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.39.1">
-    <meta name="project" content="swirl v0.2.8">
+    <meta name="generator" content="ExDoc v0.40.3">
+    <meta name="project" content="swirl v0.2.10">
 
 
-    <title>Changelog — swirl v0.2.8</title>
+    <title>Changelog — swirl v0.2.10</title>
 
-    <link rel="stylesheet" href="dist/html-erlang-7YNYEB7F.css" />
+    <link rel="stylesheet" href="dist/html-erlang-KCHZLXSC.css" />
 
-    <script defer src="dist/sidebar_items-F3909FC3.js"></script>
+    <script defer src="dist/sidebar_items-A01E4021.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-HBZYRXZS.js"></script>
+    <script defer src="dist/html-Y2MUTVIN.js"></script>
 
   </head>
   <body>
@@ -37,11 +37,11 @@
 swirl
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v0.2.8
+          v0.2.10
         </div>
       </div>
     </div>
-    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras=""></ul>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
   </div>
 </nav>
 
@@ -95,7 +95,8 @@ swirl
     <h1>Changelog</h1>
 
 
-      <a href="https://github.com/lpgauth/swirl/blob/0.2.8/CHANGELOG.md#L1" title="View Source" class="icon-action" rel="help">
+
+      <a href="https://github.com/lpgauth/swirl/blob/0.2.10/CHANGELOG.md#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -103,7 +104,14 @@ swirl
   </div>
 
 
-<h2 id="0-2-8" class="section-heading"><a href="#0-2-8" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">0.2.8</span></h2><p>Pure infrastructure modernization. No source or API changes.</p><h3 id="changed" class="section-heading"><a href="#changed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Changed</span></h3><ul><li>Switched <code class="inline">uuid</code> dep from a git ref to the <code class="inline">uuid_erl</code> hex package
+<h2 id="0-2-10" class="section-heading"><a href="#0-2-10" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">0.2.10</span></h2><h3 id="fixed" class="section-heading"><a href="#fixed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Fixed</span></h3><ul><li>Mapper nodes kept the first version of a flow module they loaded, until
+they restarted. A mapper now compares its version with the flow's at each
+window, and fetches the module from the start node when they differ. The
+flow gets no events from that node until the right version is loaded, and a
+window that ends on another version is dropped.</li><li>A module request that got no answer is sent again after 5 seconds.</li></ul><h2 id="0-2-9" class="section-heading"><a href="#0-2-9" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">0.2.9</span></h2><h3 id="added" class="section-heading"><a href="#added" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Added</span></h3><ul><li><p>Four telemetry events covering flow lifecycle and window dispatch:</p><table><thead><tr><th style="text-align: left;">Event</th><th style="text-align: left;">Measurements</th><th style="text-align: left;">Metadata</th></tr></thead><tbody><tr><td style="text-align: left;"><code class="inline">[swirl, flow, start]</code></td><td style="text-align: left;"><code class="inline">count =&gt; 1</code></td><td style="text-align: left;"><code class="inline">flow_id, module</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, flow, stop]</code></td><td style="text-align: left;"><code class="inline">count =&gt; 1</code></td><td style="text-align: left;"><code class="inline">flow_id, module</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, mapper, window]</code></td><td style="text-align: left;"><code class="inline">row_count</code></td><td style="text-align: left;"><code class="inline">flow_id, period</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, reducer, window]</code></td><td style="text-align: left;"><code class="inline">row_count</code></td><td style="text-align: left;"><code class="inline">flow_id, period</code></td></tr></tbody></table><p>The window events fire per mapper / reducer flush — natural per-batch
+granularity (not per-event, which would be too high-frequency).
+Handlers attach via <a href="https://hexdocs.pm/telemetry/telemetry.html#attach/4"><code class="inline">telemetry:attach/4</code></a>.</p></li><li><p><code class="inline">telemetry</code> (1.4.2) is now a direct dependency.</p></li></ul><p>No source or API changes beyond the instrumentation; behaviour
+unchanged.</p><h2 id="0-2-8" class="section-heading"><a href="#0-2-8" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">0.2.8</span></h2><p>Pure infrastructure modernization. No source or API changes.</p><h3 id="changed" class="section-heading"><a href="#changed" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Changed</span></h3><ul><li>Switched <code class="inline">uuid</code> dep from a git ref to the <code class="inline">uuid_erl</code> hex package
 (<code class="inline">uuid_erl 2.0.7</code> — okeuday's Erlang UUID library is published to
 hex under a renamed slot; the OTP app name stays <code class="inline">uuid</code>). The
 previous git ref tracked an unpinned <code class="inline">master</code> branch, which was
@@ -143,36 +151,39 @@ LICENSE
   </div>
 </div>
     <footer class="footer">
-      <p>
+
+        <p>
+
+            <span class="line">
+              <a href="https://hex.pm/packages/swirl/0.2.10">Hex Package</a>
+
+              <a href="https://preview.hex.pm/preview/swirl/0.2.10">Hex Preview</a>
+
+                (<a href="https://preview.hex.pm/preview/swirl/0.2.10/show/CHANGELOG.md">current file</a>)
+
+            </span>
 
           <span class="line">
-            <a href="https://hex.pm/packages/swirl/0.2.8" class="footer-hex-package">Hex Package</a>
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
 
-            <a href="https://preview.hex.pm/preview/swirl/0.2.8">Hex Preview</a>
 
-              (<a href="https://preview.hex.pm/preview/swirl/0.2.8/show/CHANGELOG.md">current file</a>)
+              <a href="swirl.epub">
+                Download ePub version
+              </a>
 
           </span>
+        </p>
 
-        <span class="line">
-          <button class="a-main footer-button display-quick-switch" title="Search HexDocs packages">
-            Search HexDocs
-          </button>
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.3) for the
 
-            <a href="swirl.epub" title="ePub version">
-              Download ePub version
-            </a>
+            <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
-        </span>
-      </p>
+        </p>
 
-      <p class="built-using">
-        Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.39.1) for the
-
-          <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
-
-      </p>
 
     </footer>
   </div>
