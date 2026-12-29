@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.39.1">
-    <meta name="project" content="swirl v0.2.8">
+    <meta name="generator" content="ExDoc v0.40.3">
+    <meta name="project" content="swirl v0.2.10">
 
 
-    <title>swirl — swirl v0.2.8</title>
+    <title>swirl — swirl v0.2.10</title>
 
-    <link rel="stylesheet" href="dist/html-erlang-7YNYEB7F.css" />
+    <link rel="stylesheet" href="dist/html-erlang-KCHZLXSC.css" />
 
-    <script defer src="dist/sidebar_items-F3909FC3.js"></script>
+    <script defer src="dist/sidebar_items-A01E4021.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-HBZYRXZS.js"></script>
+    <script defer src="dist/html-Y2MUTVIN.js"></script>
 
   </head>
   <body>
@@ -37,11 +37,11 @@
 swirl
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v0.2.8
+          v0.2.10
         </div>
       </div>
     </div>
-    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras=""></ul>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
   </div>
 </nav>
 
@@ -95,7 +95,8 @@ swirl
     <h1>swirl</h1>
 
 
-      <a href="https://github.com/lpgauth/swirl/blob/0.2.8/README.md#L1" title="View Source" class="icon-action" rel="help">
+
+      <a href="https://github.com/lpgauth/swirl/blob/0.2.10/README.md#L1" title="View Source" class="icon-action" rel="help nofollow">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -120,56 +121,55 @@ swirl
     <td>pos_integer()</td>
     <td>100</td>
     <td>maximum number of reducers</td>
-  </tr></table><h2 id="examples" class="section-heading"><a href="#examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h4>Starting a flow</h4><pre><code class="makeup erlang" translate="no"><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">application</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="2373628213-1">(</span><span class="ss">swirl</span><span class="p" data-group-id="2373628213-1">)</span><span class="p">,</span><span class="w">
+  </tr></table><h2 id="examples" class="section-heading"><a href="#examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h4>Starting a flow</h4><pre><code class="makeup erlang" translate="no"><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">application</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="5126311246-1">(</span><span class="ss">swirl</span><span class="p" data-group-id="5126311246-1">)</span><span class="p">,</span><span class="w">
 
 </span><span class="n">FlowMod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">swirl_flow_example</span><span class="p">,</span><span class="w">
-</span><span class="n">FlowOpts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="2373628213-2">[</span><span class="w">
-    </span><span class="p" data-group-id="2373628213-3">{</span><span class="ss">stream_names</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2373628213-4">[</span><span class="ss">delivery</span><span class="p" data-group-id="2373628213-4">]</span><span class="p" data-group-id="2373628213-3">}</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="2373628213-5">{</span><span class="ss">stream_filter</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;exchange_id = 3 AND bidder_id IS NOT NULL&quot;</span><span class="p" data-group-id="2373628213-5">}</span><span class="w">
-</span><span class="p" data-group-id="2373628213-2">]</span><span class="p">,</span><span class="w">
-</span><span class="n">MapperNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="2373628213-6">[</span><span class="nf">node</span><span class="p" data-group-id="2373628213-7">(</span><span class="p" data-group-id="2373628213-7">)</span><span class="p" data-group-id="2373628213-6">]</span><span class="p">,</span><span class="w">
-</span><span class="n">ReducerNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">node</span><span class="p" data-group-id="2373628213-8">(</span><span class="p" data-group-id="2373628213-8">)</span><span class="p">,</span><span class="w">
-</span><span class="p" data-group-id="2373628213-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Flow</span><span class="p" data-group-id="2373628213-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">swirl_flow</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="2373628213-10">(</span><span class="n">FlowMod</span><span class="p">,</span><span class="w"> </span><span class="n">FlowOpts</span><span class="p">,</span><span class="w"> </span><span class="n">MapperNodes</span><span class="p">,</span><span class="w"> </span><span class="n">ReducerNode</span><span class="p" data-group-id="2373628213-10">)</span><span class="p">,</span><span class="w">
+</span><span class="n">FlowOpts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5126311246-2">[</span><span class="w">
+    </span><span class="p" data-group-id="5126311246-3">{</span><span class="ss">stream_names</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5126311246-4">[</span><span class="ss">delivery</span><span class="p" data-group-id="5126311246-4">]</span><span class="p" data-group-id="5126311246-3">}</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="5126311246-5">{</span><span class="ss">stream_filter</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;exchange_id = 3 AND bidder_id IS NOT NULL&quot;</span><span class="p" data-group-id="5126311246-5">}</span><span class="w">
+</span><span class="p" data-group-id="5126311246-2">]</span><span class="p">,</span><span class="w">
+</span><span class="n">MapperNodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5126311246-6">[</span><span class="nb">node</span><span class="p" data-group-id="5126311246-7">(</span><span class="p" data-group-id="5126311246-7">)</span><span class="p" data-group-id="5126311246-6">]</span><span class="p">,</span><span class="w">
+</span><span class="n">ReducerNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">node</span><span class="p" data-group-id="5126311246-8">(</span><span class="p" data-group-id="5126311246-8">)</span><span class="p">,</span><span class="w">
+</span><span class="p" data-group-id="5126311246-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Flow</span><span class="p" data-group-id="5126311246-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">swirl_flow</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="5126311246-10">(</span><span class="n">FlowMod</span><span class="p">,</span><span class="w"> </span><span class="n">FlowOpts</span><span class="p">,</span><span class="w"> </span><span class="n">MapperNodes</span><span class="p">,</span><span class="w"> </span><span class="n">ReducerNode</span><span class="p" data-group-id="5126311246-10">)</span><span class="p">,</span><span class="w">
 
 </span><span class="n">StreamName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">delivery</span><span class="p">,</span><span class="w">
-</span><span class="n">Event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="2373628213-11">#{</span><span class="ss">exchange_id</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">bidder_id</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="2373628213-11">}</span><span class="p">,</span><span class="w">
+</span><span class="n">Event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5126311246-11">#{</span><span class="ss">exchange_id</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">bidder_id</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="5126311246-11">}</span><span class="p">,</span><span class="w">
 
-</span><span class="nc">swirl_stream</span><span class="p">:</span><span class="nf">emit</span><span class="p" data-group-id="2373628213-12">(</span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="2373628213-12">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">swirl_stream</span><span class="p">:</span><span class="nf">emit</span><span class="p" data-group-id="5126311246-12">(</span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="5126311246-12">)</span><span class="p">,</span><span class="w">
 
-</span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">swirl_flow</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="2373628213-13">(</span><span class="n">Flow</span><span class="p" data-group-id="2373628213-13">)</span></code></pre><h4>Implementing a flow</h4><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="1950160781-1">(</span><span class="ss">swirl_flow_example</span><span class="p" data-group-id="1950160781-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="1950160781-2">(</span><span class="s">&quot;swirl/include/swirl.hrl&quot;</span><span class="p" data-group-id="1950160781-2">)</span><span class="p">.</span><span class="w">
+</span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">swirl_flow</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="5126311246-13">(</span><span class="n">Flow</span><span class="p" data-group-id="5126311246-13">)</span></code></pre><h4>Implementing a flow</h4><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="0858429863-1">(</span><span class="ss">swirl_flow_example</span><span class="p" data-group-id="0858429863-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="0858429863-2">(</span><span class="s">&quot;swirl/include/swirl.hrl&quot;</span><span class="p" data-group-id="0858429863-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">behavior</span><span class="p" data-group-id="1950160781-3">(</span><span class="ss">swirl_flow</span><span class="p" data-group-id="1950160781-3">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="1950160781-4">(</span><span class="p" data-group-id="1950160781-5">[</span><span class="w">
+</span><span class="p">-</span><span class="na">behavior</span><span class="p" data-group-id="0858429863-3">(</span><span class="ss">swirl_flow</span><span class="p" data-group-id="0858429863-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="0858429863-4">(</span><span class="p" data-group-id="0858429863-5">[</span><span class="w">
     </span><span class="ss">map</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="w">
     </span><span class="ss">reduce</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="w">
     </span><span class="ss">output</span><span class="p">/</span><span class="mi">4</span><span class="w">
-</span><span class="p" data-group-id="1950160781-5">]</span><span class="p" data-group-id="1950160781-4">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="0858429863-5">]</span><span class="p" data-group-id="0858429863-4">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% swirl_flow callbacks</span><span class="w">
-</span><span class="nf">map</span><span class="p" data-group-id="1950160781-6">(</span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">MapperOpts</span><span class="p" data-group-id="1950160781-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="n">L</span><span class="p" data-group-id="1950160781-7">(</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="1950160781-7">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">ExchangeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="n">L</span><span class="p" data-group-id="1950160781-8">(</span><span class="ss">exchange_id</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="1950160781-8">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">BidderId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="n">L</span><span class="p" data-group-id="1950160781-9">(</span><span class="ss">bidder_id</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="1950160781-9">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">map</span><span class="p" data-group-id="0858429863-6">(</span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p">,</span><span class="w"> </span><span class="n">_MapperOpts</span><span class="p" data-group-id="0858429863-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">?L</span><span class="p" data-group-id="0858429863-7">(</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="0858429863-7">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">ExchangeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">?L</span><span class="p" data-group-id="0858429863-8">(</span><span class="ss">exchange_id</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="0858429863-8">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">BidderId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">?L</span><span class="p" data-group-id="0858429863-9">(</span><span class="ss">bidder_id</span><span class="p">,</span><span class="w"> </span><span class="n">Event</span><span class="p" data-group-id="0858429863-9">)</span><span class="p">,</span><span class="w">
 
-    </span><span class="n">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="1950160781-10">{</span><span class="n">Type</span><span class="p">,</span><span class="w"> </span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">ExchangeId</span><span class="p">,</span><span class="w"> </span><span class="n">BidderId</span><span class="p" data-group-id="1950160781-10">}</span><span class="p">,</span><span class="w">
-    </span><span class="n">CounterIncrements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="1950160781-11">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="1950160781-11">}</span><span class="p">,</span><span class="w">
+    </span><span class="n">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="0858429863-10">{</span><span class="n">Type</span><span class="p">,</span><span class="w"> </span><span class="n">StreamName</span><span class="p">,</span><span class="w"> </span><span class="n">ExchangeId</span><span class="p">,</span><span class="w"> </span><span class="n">BidderId</span><span class="p" data-group-id="0858429863-10">}</span><span class="p">,</span><span class="w">
+    </span><span class="n">CounterIncrements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="0858429863-11">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="0858429863-11">}</span><span class="p">,</span><span class="w">
 
-    </span><span class="p" data-group-id="1950160781-12">{</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">CounterIncrements</span><span class="p" data-group-id="1950160781-12">}</span><span class="p">.</span><span class="w">
+    </span><span class="p" data-group-id="0858429863-12">{</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">CounterIncrements</span><span class="p" data-group-id="0858429863-12">}</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">reduce</span><span class="p" data-group-id="1950160781-13">(</span><span class="p">_</span><span class="n">Flow</span><span class="p">,</span><span class="w"> </span><span class="n">Row</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">ReducerOpts</span><span class="p" data-group-id="1950160781-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">reduce</span><span class="p" data-group-id="0858429863-13">(</span><span class="n">_Flow</span><span class="p">,</span><span class="w"> </span><span class="n">Row</span><span class="p">,</span><span class="w"> </span><span class="n">_ReducerOpts</span><span class="p" data-group-id="0858429863-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Row</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">output</span><span class="p" data-group-id="1950160781-14">(</span><span class="p">_</span><span class="n">Flow</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Period</span><span class="p">,</span><span class="w"> </span><span class="n">Rows</span><span class="p">,</span><span class="w"> </span><span class="n">OutputOpts</span><span class="p" data-group-id="1950160781-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">output</span><span class="p" data-group-id="0858429863-14">(</span><span class="n">_Flow</span><span class="p">,</span><span class="w"> </span><span class="n">_Period</span><span class="p">,</span><span class="w"> </span><span class="n">Rows</span><span class="p">,</span><span class="w"> </span><span class="n">OutputOpts</span><span class="p" data-group-id="0858429863-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% do something with the output</span><span class="w">
-    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="1950160781-15">(</span><span class="s">&quot;rows: </span><span class="si">~p</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1950160781-16">[</span><span class="n">Rows</span><span class="p" data-group-id="1950160781-16">]</span><span class="p" data-group-id="1950160781-15">)</span><span class="p">,</span></code></pre><h4>Stream Filter</h4><pre><code class="makeup erlang" translate="no"><span class="ss">exchange_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="ss">bidder_id</span><span class="w"> </span><span class="n">IS</span><span class="w"> </span><span class="n">NOT</span><span class="w"> </span><span class="n">NULL</span><span class="w">
-</span><span class="ss">flight_id</span><span class="w"> </span><span class="nf">in</span><span class="w"> </span><span class="p" data-group-id="0161738532-1">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">23</span><span class="p" data-group-id="0161738532-1">)</span><span class="w"> </span><span class="n">OR</span><span class="w"> </span><span class="ss">tag_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="w">
-</span><span class="ss">buyer_id</span><span class="w"> </span><span class="ss">notnull</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="ss">seller_id</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">103</span></code></pre><h4>Swirl QL</h4><p>variables:</p><pre><code class="makeup erlang" translate="no"><span class="nf">atom</span><span class="p" data-group-id="7249829374-1">(</span><span class="p" data-group-id="7249829374-1">)</span></code></pre><p>values:</p><pre><code class="makeup erlang" translate="no"><span class="nf">integer</span><span class="p" data-group-id="2473729139-1">(</span><span class="p" data-group-id="2473729139-1">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">float</span><span class="p" data-group-id="2473729139-2">(</span><span class="p" data-group-id="2473729139-2">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">binary</span><span class="p" data-group-id="2473729139-3">(</span><span class="p" data-group-id="2473729139-3">)</span></code></pre><p>boolean operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">&#39;and&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;or&#39;</span></code></pre><p>comparison operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">&#39;&lt;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&lt;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&gt;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&gt;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&lt;&gt;&#39;</span></code></pre><p>inclusion operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">in</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">notin</span></code></pre><p>null operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">null</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">notnull</span></code></pre><h2 id="todo" class="section-heading"><a href="#todo" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">TODO</span></h2><ul><li>node discovery</li><li>boolean expression indexing</li></ul><h2 id="tests" class="section-heading"><a href="#tests" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Tests</span></h2><pre><code class="makefile">make dialyzer
-make elvis
-make eunit
-make xref</code></pre><h2 id="license" class="section-heading"><a href="#license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">License</span></h2><pre><code class="license">The MIT License (MIT)
+    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="0858429863-15">(</span><span class="s">&quot;rows: </span><span class="si">~p</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0858429863-16">[</span><span class="n">Rows</span><span class="p" data-group-id="0858429863-16">]</span><span class="p" data-group-id="0858429863-15">)</span><span class="p">,</span></code></pre><h4>Stream Filter</h4><pre><code class="makeup erlang" translate="no"><span class="ss">exchange_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="ss">bidder_id</span><span class="w"> </span><span class="n">IS</span><span class="w"> </span><span class="n">NOT</span><span class="w"> </span><span class="n">NULL</span><span class="w">
+</span><span class="ss">flight_id</span><span class="w"> </span><span class="nf">in</span><span class="w"> </span><span class="p" data-group-id="9251489388-1">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">23</span><span class="p" data-group-id="9251489388-1">)</span><span class="w"> </span><span class="n">OR</span><span class="w"> </span><span class="ss">tag_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="w">
+</span><span class="ss">buyer_id</span><span class="w"> </span><span class="ss">notnull</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="ss">seller_id</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">103</span></code></pre><h4>Swirl QL</h4><p>variables:</p><pre><code class="makeup erlang" translate="no"><span class="nf">atom</span><span class="p" data-group-id="9042798155-1">(</span><span class="p" data-group-id="9042798155-1">)</span></code></pre><p>values:</p><pre><code class="makeup erlang" translate="no"><span class="nf">integer</span><span class="p" data-group-id="5579751767-1">(</span><span class="p" data-group-id="5579751767-1">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nb">float</span><span class="p" data-group-id="5579751767-2">(</span><span class="p" data-group-id="5579751767-2">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">binary</span><span class="p" data-group-id="5579751767-3">(</span><span class="p" data-group-id="5579751767-3">)</span></code></pre><p>boolean operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">&#39;and&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;or&#39;</span></code></pre><p>comparison operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">&#39;&lt;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&lt;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&gt;=&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&gt;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">&#39;&lt;&gt;&#39;</span></code></pre><p>inclusion operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">in</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">notin</span></code></pre><p>null operators:</p><pre><code class="makeup erlang" translate="no"><span class="ss">null</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">notnull</span></code></pre><h2 id="telemetry" class="section-heading"><a href="#telemetry" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Telemetry</span></h2><p>swirl emits four telemetry events covering flow lifecycle and window
+dispatch. Attach handlers via <a href="https://hexdocs.pm/telemetry/telemetry.html#attach/4"><code class="inline">telemetry:attach/4</code></a>:</p><table><thead><tr><th style="text-align: left;">Event</th><th style="text-align: left;">Measurements</th><th style="text-align: left;">Metadata</th></tr></thead><tbody><tr><td style="text-align: left;"><code class="inline">[swirl, flow, start]</code></td><td style="text-align: left;"><code class="inline">count =&gt; 1</code></td><td style="text-align: left;"><code class="inline">flow_id, module</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, flow, stop]</code></td><td style="text-align: left;"><code class="inline">count =&gt; 1</code></td><td style="text-align: left;"><code class="inline">flow_id, module</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, mapper, window]</code></td><td style="text-align: left;"><code class="inline">row_count</code></td><td style="text-align: left;"><code class="inline">flow_id, period</code></td></tr><tr><td style="text-align: left;"><code class="inline">[swirl, reducer, window]</code></td><td style="text-align: left;"><code class="inline">row_count</code></td><td style="text-align: left;"><code class="inline">flow_id, period</code></td></tr></tbody></table><p>Window events fire per mapper / reducer flush — natural per-batch
+granularity, not per-event.</p><h2 id="todo" class="section-heading"><a href="#todo" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">TODO</span></h2><ul><li>node discovery</li><li>boolean expression indexing</li></ul><h2 id="tests" class="section-heading"><a href="#tests" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Tests</span></h2><pre><code class="makefile">make test</code></pre><h2 id="license" class="section-heading"><a href="#license" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">License</span></h2><pre><code class="license">The MIT License (MIT)
 
-Copyright (c) 2013-2024 Louis-Philippe Gauthier
+Copyright (c) 2013-2026 Louis-Philippe Gauthier
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the &quot;Software&quot;), to deal in
@@ -208,36 +208,39 @@ Changelog
   </div>
 </div>
     <footer class="footer">
-      <p>
+
+        <p>
+
+            <span class="line">
+              <a href="https://hex.pm/packages/swirl/0.2.10">Hex Package</a>
+
+              <a href="https://preview.hex.pm/preview/swirl/0.2.10">Hex Preview</a>
+
+                (<a href="https://preview.hex.pm/preview/swirl/0.2.10/show/README.md">current file</a>)
+
+            </span>
 
           <span class="line">
-            <a href="https://hex.pm/packages/swirl/0.2.8" class="footer-hex-package">Hex Package</a>
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
 
-            <a href="https://preview.hex.pm/preview/swirl/0.2.8">Hex Preview</a>
 
-              (<a href="https://preview.hex.pm/preview/swirl/0.2.8/show/README.md">current file</a>)
+              <a href="swirl.epub">
+                Download ePub version
+              </a>
 
           </span>
+        </p>
 
-        <span class="line">
-          <button class="a-main footer-button display-quick-switch" title="Search HexDocs packages">
-            Search HexDocs
-          </button>
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.3) for the
 
-            <a href="swirl.epub" title="ePub version">
-              Download ePub version
-            </a>
+            <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
-        </span>
-      </p>
+        </p>
 
-      <p class="built-using">
-        Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.39.1) for the
-
-          <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
-
-      </p>
 
     </footer>
   </div>
